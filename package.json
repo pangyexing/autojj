@@ -1,0 +1,12 @@
+{
+  "name": "rallycut",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/serve.mjs",
+    "start": "npm run dev",
+    "test": "node --test",
+    "check": "node --check scripts/serve.mjs && node --check src/app.js && node --check src/detector.js && node --check src/exporter.js"
+  }
+}

@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="RallyCut finds the action in your table tennis match and removes the time spent retrieving the ball."
+    />
+    <meta name="theme-color" content="#f3f4ee" />
+    <title>RallyCut — Table tennis, without the downtime</title>
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <header class="app-header" id="app-header">
+      <button class="brand" id="brand-button" type="button" aria-label="RallyCut home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 28 28" role="img">
+            <circle cx="11" cy="10" r="6.4"></circle>
+            <path d="m15.7 14.8 7.2 7.2"></path>
+            <circle class="brand-ball" cx="21.5" cy="7.2" r="2.2"></circle>
+          </svg>
+        </span>
+        <span>RallyCut</span>
+      </button>
+
+      <div class="header-actions">
+        <button class="header-link home-only" id="how-button" type="button">How it works</button>
+        <span class="privacy-pill home-only">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6.4 8V5.9a3.6 3.6 0 0 1 7.2 0V8M5 8h10v8H5z"></path></svg>
+          Stays on your device
+        </span>
+        <button class="button button-quiet editor-only" id="new-video-button" type="button" hidden>
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12"></path></svg>
+          New video
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section class="view upload-view is-active" id="upload-view" aria-labelledby="hero-title">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <div class="eyebrow"><span></span> Smart rally detection</div>
+            <h1 id="hero-title" tabindex="-1">Rewatch the rallies.<br /><em>Not the walk back.</em></h1>
+            <p class="hero-lede">
+              Turn a full phone recording into a clean cut of every point. RallyCut finds each serve,
+              keeps the action, and skips the ball pickup.
+            </p>
+
+            <div class="upload-card" id="upload-card">
+              <button class="dropzone" id="dropzone" type="button">
+                <span class="upload-icon" aria-hidden="true">
+                  <svg viewBox="0 0 28 28"><path d="M14 19V6m0 0-5 5m5-5 5 5"></path><path d="M5 18v4h18v-4"></path></svg>
+                </span>
+                <span class="drop-main">Drop your match video here</span>
+                <span class="drop-sub">or <strong>choose a video</strong> from your phone</span>
+                <span class="format-row"><span>MP4</span><span>MOV</span><span>WEBM</span><i></i><span>Up to 90 min</span></span>
+              </button>
+
+              <div class="file-ready" id="file-ready" hidden>
+                <div class="file-thumb" id="file-thumb">
+                  <video id="file-thumb-video" muted playsinline preload="metadata"></video>
+                  <span class="file-type">VIDEO</span>
+                </div>
+                <div class="file-meta">
+                  <strong id="file-name">match.mp4</strong>
+                  <span id="file-details">Ready to analyze</span>
+                  <button class="text-button" id="change-file-button" type="button">Choose a different video</button>
+                </div>
+                <button class="button button-primary analyze-button" id="analyze-button" type="button">
+                  Find rallies
+                  <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7 4 6 6-6 6"></path></svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="hero-foot">
+              <button class="sample-button" id="sample-button" type="button">
+                <span class="sample-play"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="m7 5 6 4-6 4z"></path></svg></span>
+                Explore a sample match
+              </button>
+              <span class="hero-foot-note">No account needed</span>
+            </div>
+          </div>
+
+          <div class="hero-preview" aria-label="RallyCut analysis preview">
+            <div class="preview-window">
+              <div class="window-topbar">
+                <div class="window-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+                <span>Friday practice · Match 03</span>
+                <span class="scan-status"><i></i> ANALYZING</span>
+              </div>
+              <div class="court-scene preview-court" aria-hidden="true">
+                <svg viewBox="0 0 960 540" preserveAspectRatio="xMidYMid slice">
+                  <defs>
+                    <linearGradient id="wall-a" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#293330"/><stop offset="1" stop-color="#151b19"/></linearGradient>
+                    <linearGradient id="floor-a" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#725e4e"/><stop offset="1" stop-color="#332e2a"/></linearGradient>
+                    <linearGradient id="table-a" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#4e78a7"/><stop offset="1" stop-color="#25496e"/></linearGradient>
+                  </defs>
+                  <rect width="960" height="290" fill="url(#wall-a)"/>
+                  <path d="M0 290h960v250H0z" fill="url(#floor-a)"/>
+                  <g opacity=".13" stroke="#fff"><path d="m0 540 350-250M960 540 610 290M150 540l270-250M810 540 540 290"/><path d="M0 430h960M0 360h960"/></g>
+                  <rect x="75" y="78" width="184" height="104" rx="4" fill="#1d2523" stroke="#57635f"/>
+                  <path d="M93 163 168 96l72 67M168 96v67" stroke="#8c9893" fill="none" opacity=".7"/>
+                  <rect x="750" y="70" width="140" height="17" rx="8" fill="#c9f35c" opacity=".55"/>
+                  <ellipse cx="480" cy="439" rx="325" ry="31" fill="#171818" opacity=".42"/>
+                  <path d="m256 294 453 0 79 131-615 0z" fill="url(#table-a)" stroke="#a9c6e3" stroke-width="3"/>
+                  <path d="M482 294v131M202 364h552" stroke="#dce8f4" stroke-width="2" opacity=".9"/>
+                  <path d="M480 278v150" stroke="#e9eef1" stroke-width="4"/><path d="M474 278h12v151h-12z" fill="#172321" opacity=".65"/>
+                  <g class="player player-left">
+                    <ellipse cx="205" cy="447" rx="61" ry="13" fill="#171818" opacity=".4"/>
+                    <circle cx="217" cy="258" r="24" fill="#d7aa88"/>
+                    <path d="m185 291 53-15 48 85-60 29-61-58z" fill="#d95843"/>
+                    <path d="m271 345 68-45" stroke="#d7aa88" stroke-width="20" stroke-linecap="round"/>
+                    <ellipse cx="350" cy="291" rx="18" ry="24" fill="#c7312f" transform="rotate(28 350 291)"/>
+                    <path d="m218 386-34 66m65-69 30 65" stroke="#212725" stroke-width="24" stroke-linecap="round"/>
+                  </g>
+                  <g class="player player-right">
+                    <ellipse cx="762" cy="337" rx="42" ry="10" fill="#171818" opacity=".4"/>
+                    <circle cx="756" cy="176" r="18" fill="#c98f6d"/>
+                    <path d="m729 202 48-12 27 75-60 20-29-55z" fill="#e7e9e3"/>
+                    <path d="m731 219-51 36" stroke="#c98f6d" stroke-width="15" stroke-linecap="round"/>
+                    <ellipse cx="672" cy="260" rx="14" ry="19" fill="#bd2b31" transform="rotate(-58 672 260)"/>
+                    <path d="m750 280-20 52m47-60 27 53" stroke="#222826" stroke-width="18" stroke-linecap="round"/>
+                  </g>
+                  <circle class="demo-ball" cx="492" cy="249" r="6" fill="#f2f1d5"/>
+                </svg>
+                <span class="tracking-box tracking-left"><b>PLAYER 01</b></span>
+                <span class="tracking-box tracking-right"><b>PLAYER 02</b></span>
+                <span class="impact-tag"><i></i> IMPACT</span>
+                <span class="scan-line"></span>
+              </div>
+              <div class="preview-analysis">
+                <div class="preview-timeline-labels"><span>Full match</span><span>22:18</span></div>
+                <div class="mini-timeline" aria-hidden="true">
+                  <i style="--start:2%;--width:7%"></i><i style="--start:14%;--width:5%"></i><i style="--start:24%;--width:10%"></i><i style="--start:40%;--width:6%"></i><i style="--start:54%;--width:8%"></i><i style="--start:68%;--width:4%"></i><i style="--start:78%;--width:9%"></i><i style="--start:92%;--width:5%"></i>
+                </div>
+                <div class="preview-stats">
+                  <div><strong>18</strong><span>rallies found</span></div>
+                  <div><strong>6:42</strong><span>action kept</span></div>
+                  <div class="saved-stat"><strong>70%</strong><span>less to watch</span></div>
+                </div>
+              </div>
+            </div>
+            <div class="preview-caption"><span>01</span><p><strong>Motion meets sound</strong>Frame movement and ball-impact audio reveal where each point begins and ends.</p></div>
+          </div>
+        </div>
+
+        <div class="proof-row" aria-label="Product benefits">
+          <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9h-9z"></path><path d="M14 3v7h7"></path></svg><p><strong>Review in a quarter of the time</strong><span>Watch every competitive moment back-to-back.</span></p></div>
+          <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"></path></svg><p><strong>You stay in control</strong><span>Fine-tune every cut before you export.</span></p></div>
+          <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 11V7a4 4 0 0 1 8 0v4M6 11h12v10H6z"></path></svg><p><strong>Private by design</strong><span>Your video never leaves this browser.</span></p></div>
+        </div>
+
+        <section class="how-section" id="how-section" aria-labelledby="how-title">
+          <div class="section-heading"><span>How it works</span><h2 id="how-title">From camera roll to coaching reel.</h2></div>
+          <div class="steps-grid">
+            <article><span>01</span><div class="step-icon"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 19V5m0 0-5 5m5-5 5 5M5 20v3h18v-3"></path></svg></div><h3>Add one match</h3><p>Use a fixed, full-court phone recording for the most accurate result.</p></article>
+            <article><span>02</span><div class="step-icon"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M4 17h4l2-8 4 14 3-10 2 4h5"></path></svg></div><h3>Find the action</h3><p>Motion and impact audio are combined to locate serves and rally endings.</p></article>
+            <article><span>03</span><div class="step-icon"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="m9 6 12 8-12 8z"></path></svg></div><h3>Review & export</h3><p>Preview the condensed match, adjust any edge, and save one clean video.</p></article>
+          </div>
+        </section>
+      </section>
+
+      <section class="view analysis-view" id="analysis-view" aria-labelledby="analysis-title" hidden>
+        <div class="analysis-shell">
+          <div class="analysis-copy">
+            <button class="back-link" id="cancel-analysis" type="button"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m12.5 4-6 6 6 6"></path></svg> Cancel analysis</button>
+            <div class="eyebrow"><span></span> Local analysis</div>
+            <h2 id="analysis-title" tabindex="-1">Finding every rally…</h2>
+            <p id="analysis-description" aria-live="polite">Listening for ball contact and mapping movement across the table.</p>
+
+            <div class="progress-wrap">
+              <div class="progress-ring" id="progress-ring" style="--progress:0deg" role="progressbar" aria-label="Analysis progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="progress-value">0%</span></div>
+              <div class="phase-list" id="phase-list">
+                <div class="phase is-active" data-phase="prepare"><i></i><p><strong>Preparing video</strong><span>Reading match timing</span></p><b>01</b></div>
+                <div class="phase" data-phase="audio"><i></i><p><strong>Finding impact sounds</strong><span>Listening for paddle and table contact</span></p><b>02</b></div>
+                <div class="phase" data-phase="motion"><i></i><p><strong>Tracking court activity</strong><span>Comparing movement between frames</span></p><b>03</b></div>
+                <div class="phase" data-phase="cuts"><i></i><p><strong>Building your cut</strong><span>Adding a safe lead-in and ending</span></p><b>04</b></div>
+              </div>
+            </div>
+            <p class="analysis-note"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 16a7 7 0 1 0 0-14 7 7 0 0 0 0 14Zm0-9v4m0 2h.01"></path></svg> Keep this tab open. Long matches can take several minutes.</p>
+          </div>
+
+          <div class="analysis-media">
+            <video id="analysis-video" muted playsinline preload="auto"></video>
+            <div class="analysis-placeholder" id="analysis-placeholder">
+              <svg viewBox="0 0 400 260" aria-hidden="true"><path d="m118 83 164 0 44 103H74z"></path><path d="M200 83v103M91 144h218"></path><circle cx="104" cy="75" r="16"></circle><circle cx="296" cy="75" r="16"></circle><path d="m104 94-25 49m25-49 31 43m161-43 25 49m-25-49-31 43"></path></svg>
+            </div>
+            <span class="analysis-sweep"></span>
+            <div class="analysis-file-pill"><span class="pulse-dot"></span><p><strong id="analysis-file-name">Match video</strong><span id="analysis-file-meta">Preparing</span></p></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="view editor-view" id="editor-view" aria-labelledby="editor-title" hidden>
+        <div class="project-bar">
+          <div>
+            <button class="back-link compact" id="editor-back" type="button"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m12.5 4-6 6 6 6"></path></svg> Home</button>
+            <div>
+              <span class="project-kicker">MATCH CUT</span>
+              <h1 id="editor-title" tabindex="-1">Friday practice</h1>
+            </div>
+          </div>
+          <div class="project-summary" aria-live="polite">
+            <span><b id="header-rally-count">18</b> rallies</span>
+            <i></i>
+            <span><b id="header-action-time">6:42</b> of action</span>
+            <span class="saved-pill"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="m5 9 3 3 5-6"></path></svg><b id="header-saved">70%</b> shorter</span>
+          </div>
+        </div>
+
+        <div class="editor-grid">
+          <section class="player-panel" aria-label="Video preview and timeline">
+            <div class="video-shell" id="video-shell">
+              <video id="review-video" playsinline preload="metadata"></video>
+              <div class="court-scene editor-demo" id="editor-demo" hidden aria-label="Sample match preview">
+                <svg viewBox="0 0 960 540" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                  <defs><linearGradient id="wall-b" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#283431"/><stop offset="1" stop-color="#111816"/></linearGradient><linearGradient id="floor-b" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#756151"/><stop offset="1" stop-color="#302b27"/></linearGradient><linearGradient id="table-b" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#507fae"/><stop offset="1" stop-color="#24476c"/></linearGradient></defs>
+                  <rect width="960" height="290" fill="url(#wall-b)"/><path d="M0 290h960v250H0z" fill="url(#floor-b)"/><g opacity=".12" stroke="#fff"><path d="m0 540 350-250M960 540 610 290M150 540l270-250M810 540 540 290"/><path d="M0 430h960M0 360h960"/></g><rect x="75" y="78" width="184" height="104" rx="4" fill="#1d2523" stroke="#57635f"/><path d="M93 163 168 96l72 67M168 96v67" stroke="#8c9893" fill="none" opacity=".7"/><rect x="750" y="70" width="140" height="17" rx="8" fill="#c9f35c" opacity=".55"/><ellipse cx="480" cy="439" rx="325" ry="31" fill="#171818" opacity=".42"/><path d="m256 294 453 0 79 131-615 0z" fill="url(#table-b)" stroke="#a9c6e3" stroke-width="3"/><path d="M482 294v131M202 364h552" stroke="#dce8f4" stroke-width="2" opacity=".9"/><path d="M480 278v150" stroke="#e9eef1" stroke-width="4"/><path d="M474 278h12v151h-12z" fill="#172321" opacity=".65"/>
+                  <g class="player player-left"><ellipse cx="205" cy="447" rx="61" ry="13" fill="#171818" opacity=".4"/><circle cx="217" cy="258" r="24" fill="#d7aa88"/><path d="m185 291 53-15 48 85-60 29-61-58z" fill="#d95843"/><path d="m271 345 68-45" stroke="#d7aa88" stroke-width="20" stroke-linecap="round"/><ellipse cx="350" cy="291" rx="18" ry="24" fill="#c7312f" transform="rotate(28 350 291)"/><path d="m218 386-34 66m65-69 30 65" stroke="#212725" stroke-width="24" stroke-linecap="round"/></g>
+                  <g class="player player-right"><ellipse cx="762" cy="337" rx="42" ry="10" fill="#171818" opacity=".4"/><circle cx="756" cy="176" r="18" fill="#c98f6d"/><path d="m729 202 48-12 27 75-60 20-29-55z" fill="#e7e9e3"/><path d="m731 219-51 36" stroke="#c98f6d" stroke-width="15" stroke-linecap="round"/><ellipse cx="672" cy="260" rx="14" ry="19" fill="#bd2b31" transform="rotate(-58 672 260)"/><path d="m750 280-20 52m47-60 27 53" stroke="#222826" stroke-width="18" stroke-linecap="round"/></g><circle class="demo-ball" cx="492" cy="249" r="6" fill="#f2f1d5"/>
+                </svg>
+                <span class="demo-chip">SAMPLE MATCH</span>
+              </div>
+
+              <div class="video-top-controls">
+                <div class="view-switch" role="group" aria-label="Preview mode">
+                  <button class="is-active" type="button" data-mode="cut" aria-pressed="true">Rally cut</button>
+                  <button type="button" data-mode="original" aria-pressed="false">Original</button>
+                </div>
+                <span class="rally-now" id="rally-now">Rally 01</span>
+              </div>
+
+              <button class="big-play" id="big-play" type="button" aria-label="Play condensed match">
+                <svg class="play-symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 9 6-9 6z"></path></svg>
+                <svg class="pause-symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6v12M16 6v12"></path></svg>
+              </button>
+
+              <div class="transport">
+                <button id="transport-play" type="button" aria-label="Play"><svg class="play-symbol" viewBox="0 0 20 20" aria-hidden="true"><path d="m7 5 8 5-8 5z"></path></svg><svg class="pause-symbol" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 5v10M13 5v10"></path></svg></button>
+                <span id="current-time">0:00</span>
+                <input id="player-seek" type="range" min="0" max="1000" value="0" aria-label="Video position" />
+                <span id="total-time">0:00</span>
+                <button id="mute-button" type="button" aria-label="Mute"><svg class="volume-on" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 8h3l4-3v10l-4-3H4zM14 7a4 4 0 0 1 0 6"></path></svg><svg class="volume-off" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 8h3l4-3v10l-4-3H4zm10-1 4 6m0-6-4 6"></path></svg></button>
+                <button id="fullscreen-button" type="button" aria-label="Full screen"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 4H4v3m9-3h3v3M7 16H4v-3m9 3h3v-3"></path></svg></button>
+              </div>
+            </div>
+
+            <div class="timeline-card">
+              <div class="timeline-heading">
+                <div><strong>Match timeline</strong><span><i></i> Kept rallies <i></i> Removed downtime</span></div>
+                <button id="play-all-button" class="text-button" type="button"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="m6 4 8 5-8 5z"></path></svg> Play all rallies</button>
+              </div>
+              <div class="rally-timeline" id="rally-timeline" role="slider" tabindex="0" aria-label="Match timeline" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                <div class="timeline-track" id="timeline-track"></div>
+                <span class="timeline-playhead" id="timeline-playhead"></span>
+              </div>
+              <div class="timeline-ticks" id="timeline-ticks"><span>0:00</span><span>5:45</span><span>11:31</span><span>17:16</span><span>23:02</span></div>
+            </div>
+
+            <div class="insight-strip">
+              <div class="insight-main"><span class="spark-icon"><svg viewBox="0 0 22 22" aria-hidden="true"><path d="m11 2 1.8 5.2L18 9l-5.2 1.8L11 16l-1.8-5.2L4 9l5.2-1.8z"></path></svg></span><p><strong id="insight-title">You saved 16 minutes</strong><span id="insight-copy">Only rallies marked “Keep” appear in the condensed preview and export.</span></p></div>
+              <div class="metric"><span>Original</span><strong id="metric-original">23:02</strong></div>
+              <svg class="metric-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-5-5 5 5-5 5"></path></svg>
+              <div class="metric action"><span>Rally cut</span><strong id="metric-cut">6:42</strong></div>
+            </div>
+          </section>
+
+          <aside class="rally-panel" aria-labelledby="rallies-heading">
+            <div class="rally-panel-head">
+              <div><span class="panel-kicker">DETECTED CLIPS</span><h2 id="rallies-heading">Rallies <b id="panel-count">18</b></h2></div>
+              <button class="icon-button" id="add-rally-button" type="button" aria-label="Add missing rally" title="Add missing rally"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12"></path></svg></button>
+            </div>
+            <div class="rally-tools">
+              <label class="sensitivity-control">Detection
+                <select id="sensitivity-select" aria-label="Detection sensitivity">
+                  <option value="balanced">Balanced</option>
+                  <option value="more">Find more</option>
+                  <option value="fewer">Fewer clips</option>
+                </select>
+              </label>
+              <button class="text-button" id="toggle-all-button" type="button">Deselect all</button>
+            </div>
+            <div class="rally-list" id="rally-list"></div>
+            <div class="export-dock">
+              <div><span>Selected action</span><strong id="dock-summary">18 rallies · 6:42</strong></div>
+              <button class="button button-primary" id="export-button" type="button">
+                Export cut
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v10m0 0 4-4m-4 4L6 9M4 16h12"></path></svg>
+              </button>
+            </div>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <input id="video-input" type="file" accept="video/mp4,video/quicktime,video/webm,video/*" hidden />
+
+    <dialog class="modal export-modal" id="export-dialog" aria-label="Export rally cut">
+      <div class="modal-inner">
+        <button class="modal-close" id="export-close" type="button" aria-label="Close export"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"></path></svg></button>
+
+        <div class="export-config" id="export-config">
+          <span class="modal-icon"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 4v14m0 0 5-5m-5 5-5-5M5 22h18"></path></svg></span>
+          <span class="modal-kicker">READY TO EXPORT</span>
+          <h2>Your rally cut is ready.</h2>
+          <p id="export-summary-copy">18 rallies will be joined into one clean coaching reel.</p>
+
+          <div class="export-options">
+            <label><span>Quality</span><select id="quality-select"><option value="original">Original quality</option><option value="1080">1080p</option><option value="720">720p · smaller file</option></select></label>
+            <label class="switch-row"><span><strong>Keep match audio</strong><small>Hear every ball impact</small></span><input id="audio-toggle" type="checkbox" checked /><i></i></label>
+            <label><span>File name</span><div class="filename-input"><input id="export-filename" value="friday-practice-rallies" /><b id="file-extension">.webm</b></div></label>
+          </div>
+          <div class="export-callout"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm0-11v4m0 2h.01"></path></svg><p><strong>Export runs locally in real time</strong><span>Keep this tab open while the selected rallies play through.</span></p></div>
+          <button class="button button-primary modal-primary" id="start-export-button" type="button">Create rally video <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7 4 6 6-6 6"></path></svg></button>
+        </div>
+
+        <div class="export-progress" id="export-progress" hidden>
+          <div class="render-orbit"><span id="export-progress-value">0%</span><i></i></div>
+          <span class="modal-kicker">MAKING YOUR CUT</span>
+          <h2 id="export-phase-title" tabindex="-1" aria-live="polite">Preparing video…</h2>
+          <p id="export-phase-copy">Joining each selected rally in chronological order.</p>
+          <div class="export-progress-bar" role="progressbar" aria-label="Video export progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="export-progress-bar"></i></div>
+          <small>This may take about as long as the rally cut.</small>
+          <button class="button button-quiet export-cancel" id="cancel-export-button" type="button">Cancel export</button>
+        </div>
+
+        <div class="export-success" id="export-success" role="status" hidden>
+          <span class="success-check"><svg viewBox="0 0 34 34" aria-hidden="true"><path d="m8 17 6 6L27 10"></path></svg></span>
+          <span class="modal-kicker">EXPORT COMPLETE</span>
+          <h2>Ready for review.</h2>
+          <p>Your condensed match has been created without uploading the original anywhere.</p>
+          <div class="success-file"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7zM14 3v5h5"></path></svg></span><p><strong id="success-filename">match-rallies.webm</strong><small id="success-size">Video file</small></p></div>
+          <button class="button button-primary modal-primary" id="download-export-button" type="button">Download video <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v10m0 0 4-4m-4 4L6 9M4 16h12"></path></svg></button>
+          <button class="text-button success-done" id="export-done-button" type="button">Back to rallies</button>
+        </div>
+      </div>
+    </dialog>
+
+    <dialog class="modal segment-modal" id="segment-dialog" aria-label="Add a missing rally">
+      <form method="dialog" class="modal-inner" id="segment-form">
+        <button class="modal-close" id="segment-close" type="button" aria-label="Close"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"></path></svg></button>
+        <span class="modal-icon small"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 5v18M5 14h18"></path></svg></span>
+        <span class="modal-kicker">MANUAL CORRECTION</span>
+        <h2>Add a missing rally</h2>
+        <p>Enter its original match timestamps. You can fine-tune the edges afterward.</p>
+        <div class="time-fields">
+          <label><span>Starts at</span><input id="segment-start" type="text" inputmode="decimal" placeholder="2:14" required /></label>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-5-5 5 5-5 5"></path></svg>
+          <label><span>Ends at</span><input id="segment-end" type="text" inputmode="decimal" placeholder="2:22" required /></label>
+        </div>
+        <p class="form-error" id="segment-error" role="alert"></p>
+        <button class="button button-primary modal-primary" value="default" id="save-segment-button">Add rally</button>
+      </form>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true">
+      <span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 10 3 3 7-7"></path></svg></span>
+      <p id="toast-message">Saved</p>
+    </div>
+
+    <script type="module" src="/src/app.js"></script>
+  </body>
+</html>
